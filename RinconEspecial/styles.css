@@ -1,0 +1,1856 @@
+
+/* =========================================
+   1. COLORES Y CONFIGURACIÓN GENERAL
+========================================= */
+
+:root {
+    --marfil: #f7f3ed;
+    --blanco: #fffdf9;
+    --vino: #852b38;
+    --vino-oscuro: #5d1c27;
+    --cafe: #29221f;
+    --cafe-suave: #756960;
+    --dorado: #b99b83;
+    --linea: #dfd2c5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--marfil);
+    color: var(--cafe);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* =========================================
+   2. PORTADA
+========================================= */
+
+.portada {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    min-height: 100vh;
+    padding: 75px 25px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at 15% 25%,
+            rgba(185, 155, 131, 0.12),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 85% 75%,
+            rgba(133, 43, 56, 0.07),
+            transparent 28%
+        ),
+        linear-gradient(
+            135deg,
+            #f9f5ef,
+            #f3ece3
+        );
+}
+
+.portada::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    inset: 24px;
+
+    border: 1px solid #c9b49f;
+    outline: 1px solid #e2d5c8;
+    outline-offset: 7px;
+
+    pointer-events: none;
+}
+
+.portada::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    width: 370px;
+    height: 370px;
+
+    top: -220px;
+    right: -150px;
+
+    border: 1px solid rgba(185, 155, 131, 0.4);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 18px rgba(185, 155, 131, 0.04),
+        0 0 0 38px rgba(185, 155, 131, 0.03);
+}
+
+.contenido-portada {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 950px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ornamento-superior {
+    color: var(--dorado);
+    font-size: 23px;
+    letter-spacing: 9px;
+    margin-bottom: 20px;
+}
+
+.etiqueta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 17px;
+
+    color: var(--vino);
+
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+
+    margin: 0 0 24px;
+}
+
+.etiqueta::before,
+.etiqueta::after {
+    content: "";
+    width: 42px;
+    height: 1px;
+    background: var(--dorado);
+}
+
+h1 {
+    max-width: 850px;
+    margin: 0;
+
+    font-weight: normal;
+    font-size: clamp(36px, 5vw, 65px);
+    line-height: 1.2;
+}
+
+h1 span {
+    display: block;
+    color: var(--vino);
+    font-style: italic;
+}
+
+.separador-titulo {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    margin-top: 22px;
+    color: var(--vino);
+    font-size: 22px;
+}
+
+.separador-titulo span {
+    width: 65px;
+    height: 1px;
+    background: var(--dorado);
+}
+
+/* =========================================
+   3. FOTOGRAFÍA DE LA PORTADA
+========================================= */
+
+.decoracion-foto {
+    position: relative;
+
+    width: 490px;
+    max-width: 100%;
+    height: 405px;
+
+    margin: 15px auto 5px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 auto;
+}
+
+.decoracion-foto::before {
+    content: "";
+    position: absolute;
+
+    width: 310px;
+    height: 375px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border: 1px solid var(--dorado);
+    border-radius: 175px 175px 15px 15px;
+
+    z-index: 0;
+}
+
+.marco-foto {
+    position: relative;
+    z-index: 2;
+
+    width: 280px;
+    height: 350px;
+
+    flex: 0 0 280px;
+
+    padding: 7px;
+
+    background: var(--blanco);
+
+    border: 1px solid #c9ad96;
+    border-radius: 165px 165px 13px 13px;
+
+    box-shadow:
+        0 14px 35px rgba(65, 42, 30, 0.16),
+        0 0 0 6px rgba(185, 155, 131, 0.09);
+}
+
+.foto-principal {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    border-radius: 155px 155px 8px 8px;
+}
+
+.foto-principal img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+.adorno-lateral {
+    position: absolute;
+    z-index: 3;
+
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 55px;
+    height: 260px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: space-between;
+
+    color: var(--vino);
+    font-size: 23px;
+}
+
+.adorno-lateral.izquierda {
+    left: 12px;
+}
+
+.adorno-lateral.derecha {
+    right: 12px;
+}
+
+.adorno-lateral span:nth-child(2),
+.adorno-lateral span:nth-child(3) {
+    color: #a17b68;
+    font-size: 30px;
+}
+
+.adorno-lateral::before,
+.adorno-lateral::after {
+    content: "";
+
+    width: 1px;
+    height: 35px;
+
+    background: linear-gradient(
+        transparent,
+        var(--dorado),
+        transparent
+    );
+}
+
+.flor {
+    position: absolute;
+    z-index: 3;
+
+    color: var(--dorado);
+    font-size: 27px;
+}
+
+.flor-izquierda {
+    left: 85px;
+    top: 45px;
+    transform: rotate(-20deg);
+}
+
+.flor-derecha {
+    right: 85px;
+    bottom: 45px;
+
+    color: var(--vino);
+    transform: rotate(18deg);
+}
+
+.detalle-superior-foto {
+    position: absolute;
+    top: 3px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    color: var(--vino);
+    font-size: 23px;
+    z-index: 4;
+}
+
+.detalle-inferior-foto {
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    color: var(--dorado);
+    font-size: 16px;
+    letter-spacing: 6px;
+
+    white-space: nowrap;
+    z-index: 4;
+}
+
+/* =========================================
+   4. MENSAJE, BOTÓN Y FIRMA
+========================================= */
+
+.mensaje {
+    max-width: 540px;
+
+    margin: 0 15px 28px;
+
+    color: var(--cafe-suave);
+
+    font-size: 17px;
+    line-height: 1.8;
+    font-style: italic;
+}
+
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 15px 27px;
+
+    background: var(--vino);
+    border: 1px solid #a75d65;
+
+    color: #fffaf5;
+    text-decoration: none;
+
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    box-shadow:
+        0 7px 18px rgba(80, 30, 35, 0.14);
+
+    transition: all 0.3s ease;
+}
+
+.boton span {
+    font-size: 16px;
+}
+
+.boton:hover {
+    background: var(--vino-oscuro);
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 22px rgba(80, 30, 35, 0.2);
+}
+
+.firma {
+    margin-top: 28px;
+
+    color: #9a8778;
+
+    font-size: 12px;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+.firma span {
+    color: var(--vino);
+    font-style: normal;
+}
+
+/* =========================================
+   5. ENCABEZADOS DE SECCIÓN
+========================================= */
+
+.seccion-cartas,
+.seccion-historia,
+.seccion-musica {
+    position: relative;
+    text-align: center;
+}
+
+.seccion-cartas {
+    padding: 100px 25px 90px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #fcf9f4,
+            #f5efe7
+        );
+}
+
+.encabezado-seccion {
+    max-width: 650px;
+    margin: 0 auto 50px;
+}
+
+.ornamento-seccion {
+    color: var(--dorado);
+    font-size: 24px;
+    letter-spacing: 8px;
+}
+
+.subtitulo-seccion {
+    margin-top: 24px;
+
+    color: var(--vino);
+
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.encabezado-seccion h2 {
+    margin: 17px 0;
+
+    color: var(--vino);
+
+    font-size: 42px;
+    font-weight: normal;
+}
+
+.descripcion-seccion {
+    max-width: 480px;
+    margin: 0 auto;
+
+    color: var(--cafe-suave);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.separador-seccion {
+    margin-top: 28px;
+
+    color: var(--dorado);
+    font-size: 22px;
+}
+
+/* =========================================
+   6. TARJETAS DE LAS CARTAS
+========================================= */
+
+.cartas-grid {
+    width: 100%;
+    max-width: 900px;
+
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+
+    align-items: start;
+}
+
+.carta {
+    background: #fffdf9;
+
+    border: 1px solid #d7c2ae;
+
+    box-shadow:
+        0 10px 30px rgba(65, 42, 30, 0.07);
+
+    transition:
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+
+    text-align: left;
+}
+
+.carta:hover {
+    box-shadow:
+        0 15px 35px rgba(65, 42, 30, 0.12);
+
+    transform: translateY(-4px);
+}
+
+.frente-sobre {
+    display: flex;
+    flex-direction: column;
+
+    min-height: 290px;
+    padding: 25px;
+
+    cursor: pointer;
+    list-style: none;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #fffdf9,
+            #f5ede4
+        );
+
+    position: relative;
+}
+
+.frente-sobre::-webkit-details-marker {
+    display: none;
+}
+
+.frente-sobre::marker {
+    content: "";
+}
+
+.parte-superior-sobre {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    color: #947c69;
+
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.sello {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #a75d65;
+    border-radius: 50%;
+
+    color: var(--vino);
+    font-size: 19px;
+}
+
+.centro-sobre {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 20px 5px;
+}
+
+.icono-sobre {
+    color: #b99b83;
+    font-size: 39px;
+}
+
+.centro-sobre h3 {
+    margin: 15px 0 8px;
+
+    color: var(--vino);
+    font-size: 25px;
+    font-weight: normal;
+}
+
+.centro-sobre p {
+    max-width: 270px;
+
+    color: var(--cafe-suave);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.pie-sobre {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-top: 15px;
+
+    border-top: 1px solid #dfd2c5;
+
+    color: var(--vino);
+
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.simbolo-abrir {
+    font-size: 20px;
+    transition: transform 0.3s ease;
+}
+
+.carta[open] .simbolo-abrir {
+    transform: rotate(45deg);
+}
+
+/* =========================================
+   7. INTERIOR DE LAS CARTAS
+========================================= */
+
+.contenido-carta {
+    padding: 0 20px 25px;
+    animation: aparecer-carta 0.4s ease;
+}
+
+@keyframes aparecer-carta {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hoja-carta {
+    padding: 30px 25px;
+
+    background:
+        repeating-linear-gradient(
+            transparent,
+            transparent 35px,
+            rgba(185, 155, 131, 0.12) 36px
+        ),
+        #fffefa;
+
+    border: 1px solid #e4d6c7;
+    border-left: 3px solid #b7837c;
+
+    color: #4d423b;
+}
+
+.encabezado-hoja {
+    display: flex;
+    justify-content: space-between;
+
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+
+    border-bottom: 1px solid #dfd2c5;
+
+    color: var(--vino);
+
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.hoja-carta p {
+    margin: 0 0 19px;
+
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.hoja-carta .frase-destacada {
+    color: var(--vino);
+    font-size: 25px;
+    font-style: italic;
+}
+
+.hoja-carta .cierre-carta {
+    margin-top: 25px;
+
+    color: var(--vino);
+    font-size: 18px;
+    font-style: italic;
+}
+
+.cierre-carta span {
+    color: #a13b48;
+}
+
+.boton-manuscrito {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 20px;
+    padding: 14px;
+
+    border: 1px solid #c9ad96;
+
+    color: var(--vino);
+    text-decoration: none;
+
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    transition: all 0.3s ease;
+}
+
+.boton-manuscrito:hover {
+    background: #f5ede4;
+}
+
+.boton-manuscrito span {
+    color: var(--dorado);
+    font-size: 18px;
+}
+
+.nota-cartas {
+    margin: 55px auto 0;
+
+    color: #988575;
+    font-size: 14px;
+    font-style: italic;
+}
+
+/* =========================================
+   8. NUESTRA HISTORIA
+========================================= */
+
+.seccion-historia {
+    position: relative;
+
+    padding: 100px 25px 90px;
+
+    background:
+        radial-gradient(
+            circle at 10% 20%,
+            rgba(185, 155, 131, 0.09),
+            transparent 25%
+        ),
+        linear-gradient(
+            180deg,
+            #f7f3ed,
+            #fcf9f4
+        );
+
+    text-align: center;
+}
+
+.linea-tiempo {
+    position: relative;
+
+    max-width: 780px;
+    margin: 65px auto 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 38px;
+}
+
+.linea-tiempo::before {
+    content: "";
+
+    position: absolute;
+
+    left: 32px;
+    top: 25px;
+    bottom: 25px;
+
+    width: 1px;
+
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        #b99b83 8%,
+        #b99b83 92%,
+        transparent
+    );
+}
+
+.momento {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr);
+
+    align-items: start;
+    gap: 22px;
+
+    text-align: left;
+}
+
+.numero-momento {
+    position: relative;
+    z-index: 2;
+
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f7f3ed;
+
+    border: 1px solid #b99b83;
+    border-radius: 50%;
+
+    color: #852b38;
+
+    font-size: 22px;
+    font-style: italic;
+}
+
+.tarjeta-momento {
+    position: relative;
+
+    padding: 32px;
+
+    background: #fffdf9;
+
+    border: 1px solid #dfd2c5;
+
+    box-shadow:
+        0 8px 25px rgba(65, 42, 30, 0.06);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.tarjeta-momento:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 12px 28px rgba(65, 42, 30, 0.11);
+}
+
+.fecha-momento {
+    display: block;
+
+    color: #852b38;
+
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    margin-bottom: 18px;
+}
+
+.icono-momento {
+    color: #b99b83;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.tarjeta-momento h3 {
+    margin: 0 0 15px;
+
+    color: #352923;
+
+    font-size: 27px;
+    font-weight: normal;
+    line-height: 1.3;
+}
+
+.tarjeta-momento > p {
+    margin: 0 0 16px;
+
+    color: #756960;
+
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.adorno-momento {
+    display: block;
+
+    margin-top: 24px;
+
+    color: #b99b83;
+
+    font-size: 18px;
+    letter-spacing: 6px;
+}
+
+/* RESPUESTA DE ARMANDO */
+
+.tarjeta-especial {
+    background:
+        linear-gradient(
+            135deg,
+            #fffdf9,
+            #f7eee7
+        );
+
+    border-color: #c9ad96;
+}
+
+.respuesta-armando {
+    position: relative;
+
+    margin-top: 25px;
+    padding: 28px 24px;
+
+    text-align: center;
+
+    background: #f5ede4;
+    border: 1px solid #d9c5b1;
+
+    box-shadow:
+        inset 0 0 0 5px rgba(255, 253, 249, 0.65);
+}
+
+.respuesta-armando .comillas {
+    display: block;
+
+    color: #b99b83;
+
+    font-size: 42px;
+    line-height: 1;
+}
+
+.respuesta-armando p {
+    margin: 5px 0 12px;
+
+    color: #852b38;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+
+    font-size: 25px;
+    line-height: 1.5;
+}
+
+.corazon-respuesta {
+    color: #852b38;
+    font-size: 17px;
+}
+
+.momento-futuro .numero-momento {
+    border-style: dashed;
+    color: #a17b68;
+}
+
+.tarjeta-futuro {
+    background: rgba(255, 253, 249, 0.75);
+    border-style: dashed;
+}
+
+.tarjeta-futuro h3 {
+    color: #852b38;
+}
+
+.nota-historia {
+    margin: 60px auto 0;
+
+    color: #987f6c;
+
+    font-size: 16px;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   9. NUESTRA MÚSICA
+========================================= */
+
+.seccion-musica {
+    position: relative;
+
+    padding: 100px 25px 90px;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at 90% 15%,
+            rgba(185, 155, 131, 0.1),
+            transparent 25%
+        ),
+        linear-gradient(
+            180deg,
+            #fcf9f4,
+            #f5ede4
+        );
+}
+
+.musica-grid {
+    width: 100%;
+    max-width: 1050px;
+
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 24px;
+    align-items: stretch;
+}
+
+.tarjeta-musica {
+    position: relative;
+
+    padding: 22px 20px 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background: #fffdf9;
+
+    border: 1px solid #dfd2c5;
+
+    box-shadow:
+        0 10px 28px rgba(65, 42, 30, 0.07);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.tarjeta-musica:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 15px 32px rgba(65, 42, 30, 0.13);
+}
+
+.encabezado-musica {
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e5d9cd;
+
+    color: #947c69;
+
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   10. DISCOS DE VINILO
+========================================= */
+
+.vinilo-contenedor {
+    width: 100%;
+    height: 190px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+}
+
+.vinilo {
+    width: 155px;
+    height: 155px;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        repeating-radial-gradient(
+            circle,
+            #272321 0px,
+            #272321 2px,
+            #38332f 3px,
+            #292522 5px
+        );
+
+    box-shadow:
+        0 8px 18px rgba(41, 34, 31, 0.22);
+
+    transition: transform 0.5s ease;
+}
+
+.tarjeta-musica:hover .vinilo {
+    transform: rotate(25deg);
+}
+
+.etiqueta-vinilo {
+    width: 66px;
+    height: 66px;
+
+    border-radius: 50%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+
+    background: #a77b70;
+
+    color: #fffaf5;
+
+    position: relative;
+    z-index: 1;
+}
+
+.etiqueta-vinilo span {
+    font-size: 20px;
+}
+
+.etiqueta-vinilo small {
+    font-family: Arial, sans-serif;
+    font-size: 7px;
+    letter-spacing: 1px;
+}
+
+.etiqueta-vinilo::after {
+    content: "";
+
+    position: absolute;
+
+    width: 6px;
+    height: 6px;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+    background: #332c28;
+}
+
+.vinilo-noelia .etiqueta-vinilo {
+    background: #852b38;
+}
+
+.vinilo-cafetacvba .etiqueta-vinilo {
+    background: #a17b68;
+}
+
+.vinilo-larregui .etiqueta-vinilo {
+    background: #6f625b;
+}
+
+.estrella-vinilo {
+    position: absolute;
+
+    top: 20px;
+    right: 15px;
+
+    color: #b99b83;
+    font-size: 23px;
+}
+
+/* =========================================
+   11. INFORMACIÓN DE CANCIONES
+========================================= */
+
+.etiqueta-cancion {
+    display: inline-block;
+
+    margin-top: 8px;
+    padding: 8px 12px;
+
+    background: #f4ece3;
+
+    color: #852b38;
+
+    font-family: Arial, sans-serif;
+    font-size: 8px;
+    letter-spacing: 2px;
+
+    border: 1px solid #e5d6c8;
+}
+
+.tarjeta-musica h3 {
+    margin: 19px 0 4px;
+
+    color: #852b38;
+
+    font-size: 30px;
+    font-weight: normal;
+}
+
+.artista-musica {
+    margin: 0;
+
+    color: #a17b68;
+
+    font-size: 15px;
+    font-style: italic;
+}
+
+.descripcion-musica {
+    min-height: 83px;
+
+    margin: 17px 0 20px;
+
+    color: #756960;
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.boton-musica {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+
+    margin-top: auto;
+    padding: 13px 12px;
+
+    background: #852b38;
+    border: 1px solid #a75d65;
+
+    color: #fffaf5;
+    text-decoration: none;
+
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+
+    transition: all 0.3s ease;
+}
+
+.boton-musica:hover {
+    background: #5d1c27;
+    transform: translateY(-2px);
+}
+
+.boton-musica span {
+    font-size: 15px;
+}
+
+/* =========================================
+   12. CANCIÓN PRÓXIMAMENTE
+========================================= */
+
+.tarjeta-pendiente {
+    background:
+        linear-gradient(
+            145deg,
+            #fffdf9,
+            #f4ece3
+        );
+
+    border-style: dashed;
+    border-color: #c9ad96;
+}
+
+.tarjeta-pendiente .etiqueta-proximamente {
+    background: #852b38;
+    border-color: #852b38;
+    color: #fffaf5;
+}
+
+.boton-pendiente {
+    background: transparent;
+    border: 1px solid #b99b83;
+
+    color: #852b38;
+}
+
+.boton-pendiente:hover {
+    background: #f5ede4;
+    color: #5d1c27;
+}
+
+.nota-musica {
+    max-width: 550px;
+
+    margin: 55px auto 0;
+
+    color: #987f6c;
+
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+/* =========================================
+   13. DEDICATORIA FINAL
+========================================= */
+
+.dedicatoria-final {
+    position: relative;
+
+    padding: 110px 25px 120px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(
+            circle at 15% 25%,
+            rgba(185, 155, 131, 0.13),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 85% 75%,
+            rgba(133, 43, 56, 0.06),
+            transparent 28%
+        ),
+        linear-gradient(
+            180deg,
+            #f1e9df,
+            #f8f3ed
+        );
+}
+
+.papel-dedicatoria {
+    position: relative;
+
+    width: 100%;
+    max-width: 850px;
+
+    padding: 12px;
+
+    background: #eee3d4;
+
+    border: 1px solid #c9b49f;
+
+    box-shadow:
+        0 18px 45px rgba(65, 42, 30, 0.12);
+}
+
+.marco-interior-dedicatoria {
+    position: relative;
+
+    padding: 75px 85px;
+
+    background:
+        radial-gradient(
+            ellipse at top left,
+            rgba(255, 255, 255, 0.7),
+            transparent 55%
+        ),
+        #fbf7ef;
+
+    border: 1px solid #dfd0bc;
+
+    text-align: center;
+}
+
+.marco-interior-dedicatoria::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 13px;
+
+    border: 1px solid rgba(185, 155, 131, 0.4);
+
+    pointer-events: none;
+}
+
+.adorno-dedicatoria {
+    display: block;
+
+    color: #a17b45;
+
+    font-size: 26px;
+}
+
+.etiqueta-dedicatoria {
+    margin: 20px 0 13px;
+
+    color: #987747;
+
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.papel-dedicatoria h2 {
+    margin: 0 auto;
+
+    color: #493326;
+
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(34px, 5vw, 48px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.linea-dorada {
+    width: 75px;
+    height: 1px;
+
+    margin: 28px auto 38px;
+
+    background: #b39462;
+}
+
+.texto-dedicatoria {
+    max-width: 650px;
+    margin: 0 auto;
+
+    color: #514235;
+
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 19px;
+    line-height: 1.95;
+
+    text-align: left;
+}
+
+.texto-dedicatoria p {
+    margin: 0 0 25px;
+}
+
+.texto-dedicatoria p:last-child {
+    margin-bottom: 0;
+}
+
+.firma-dedicatoria {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 13px;
+
+    margin-top: 45px;
+
+    color: #634431;
+}
+
+.firma-dedicatoria span {
+    font-family: "Allura", "Brush Script MT", cursive;
+    font-size: 34px;
+    line-height: 1.2;
+}
+
+.firma-dedicatoria strong {
+    color: #873c38;
+
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.adorno-inferior-dedicatoria {
+    margin-top: 42px;
+
+    color: #b99b83;
+
+    font-size: 18px;
+    letter-spacing: 6px;
+}
+
+/* =========================================
+   14. PIE DE PÁGINA
+========================================= */
+
+.pie-pagina {
+    padding: 45px 20px;
+
+    text-align: center;
+
+    background: #eee5da;
+    border-top: 1px solid #dfd2c5;
+}
+
+.pie-pagina .ornamento-seccion {
+    font-size: 18px;
+}
+
+.pie-pagina p {
+    color: #852b38;
+    font-size: 16px;
+    font-style: italic;
+}
+
+.pie-pagina > span {
+    display: block;
+
+    color: #988575;
+    font-size: 11px;
+}
+
+.volver-inicio {
+    display: inline-block;
+
+    margin-top: 24px;
+
+    color: #852b38;
+    text-decoration: none;
+
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+
+    border-bottom: 1px solid #c9ad96;
+
+    padding-bottom: 5px;
+
+    transition: color 0.3s ease;
+}
+
+.volver-inicio:hover {
+    color: #5d1c27;
+}
+
+/* =========================================
+   15. DISEÑO PARA CELULARES
+========================================= */
+
+@media (max-width: 700px) {
+
+    .portada {
+        padding: 65px 20px;
+    }
+
+    .portada::before {
+        inset: 16px;
+    }
+
+    .ornamento-superior {
+        font-size: 18px;
+    }
+
+    .etiqueta {
+        gap: 9px;
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .etiqueta::before,
+    .etiqueta::after {
+        width: 22px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    .separador-titulo span {
+        width: 40px;
+    }
+
+    /* FOTOGRAFÍA */
+
+    .decoracion-foto {
+        width: 100%;
+        max-width: 340px;
+        height: 330px;
+
+        margin: 18px auto 8px;
+    }
+
+    .decoracion-foto::before {
+        width: 245px;
+        height: 300px;
+    }
+
+    .marco-foto {
+        width: 220px;
+        height: 280px;
+        flex: 0 0 220px;
+
+        border-radius: 135px 135px 11px 11px;
+    }
+
+    .foto-principal {
+        border-radius: 125px 125px 7px 7px;
+    }
+
+    .adorno-lateral {
+        width: 27px;
+        height: 205px;
+        font-size: 17px;
+    }
+
+    .adorno-lateral.izquierda {
+        left: 0;
+    }
+
+    .adorno-lateral.derecha {
+        right: 0;
+    }
+
+    .adorno-lateral span:nth-child(2),
+    .adorno-lateral span:nth-child(3) {
+        font-size: 22px;
+    }
+
+    .flor {
+        font-size: 19px;
+    }
+
+    .flor-izquierda {
+        left: 35px;
+        top: 35px;
+    }
+
+    .flor-derecha {
+        right: 35px;
+        bottom: 35px;
+    }
+
+    .mensaje {
+        font-size: 15px;
+    }
+
+    /* ENCABEZADOS */
+
+    .encabezado-seccion h2 {
+        font-size: 32px;
+    }
+
+    /* CARTAS */
+
+    .seccion-cartas {
+        padding: 75px 18px;
+    }
+
+    .cartas-grid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        gap: 22px;
+    }
+
+    .frente-sobre {
+        min-height: 260px;
+        padding: 22px;
+    }
+
+    .hoja-carta {
+        padding: 25px 19px;
+    }
+
+    .hoja-carta p {
+        font-size: 14px;
+    }
+
+    .nota-cartas {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    /* HISTORIA */
+
+    .seccion-historia {
+        padding: 75px 18px;
+    }
+
+    .linea-tiempo {
+        margin-top: 45px;
+        gap: 25px;
+    }
+
+    .linea-tiempo::before {
+        left: 23px;
+    }
+
+    .momento {
+        grid-template-columns: 48px minmax(0, 1fr);
+        gap: 13px;
+    }
+
+    .numero-momento {
+        width: 48px;
+        height: 48px;
+        font-size: 17px;
+    }
+
+    .tarjeta-momento {
+        padding: 23px 19px;
+    }
+
+    .tarjeta-momento h3 {
+        font-size: 22px;
+    }
+
+    .tarjeta-momento > p {
+        font-size: 14px;
+    }
+
+    .fecha-momento {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .respuesta-armando {
+        padding: 23px 15px;
+    }
+
+    .respuesta-armando p {
+        font-size: 21px;
+    }
+
+    .nota-historia {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    /* MÚSICA */
+
+    .seccion-musica {
+        padding: 75px 18px;
+    }
+
+    .musica-grid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        gap: 25px;
+    }
+
+    .tarjeta-musica {
+        padding: 23px;
+    }
+
+    .vinilo-contenedor {
+        height: 190px;
+    }
+
+    .descripcion-musica {
+        min-height: auto;
+        margin-bottom: 22px;
+    }
+
+    .nota-musica {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    /* DEDICATORIA FINAL */
+
+    .dedicatoria-final {
+        padding: 75px 20px 85px;
+    }
+
+    .papel-dedicatoria {
+        padding: 8px;
+    }
+
+    .marco-interior-dedicatoria {
+        padding: 52px 25px;
+    }
+
+    .marco-interior-dedicatoria::before {
+        inset: 9px;
+    }
+
+    .papel-dedicatoria h2 {
+        font-size: 35px;
+    }
+
+    .etiqueta-dedicatoria {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .texto-dedicatoria {
+        font-size: 17px;
+        line-height: 1.85;
+    }
+
+    .texto-dedicatoria p {
+        margin-bottom: 21px;
+    }
+
+    .firma-dedicatoria {
+        margin-top: 35px;
+    }
+
+    .firma-dedicatoria span {
+        font-size: 30px;
+    }
+
+    .firma-dedicatoria strong {
+        font-size: 23px;
+    }
+
+    .adorno-inferior-dedicatoria {
+        margin-top: 32px;
+    }
+}
+
+/* =========================================
+   16. PANTALLAS MUY PEQUEÑAS
+========================================= */
+
+@media (max-width: 360px) {
+
+    .marco-foto {
+        width: 205px;
+        height: 270px;
+        flex-basis: 205px;
+    }
+
+    .decoracion-foto::before {
+        width: 230px;
+        height: 290px;
+    }
+
+    .adorno-lateral {
+        width: 23px;
+        font-size: 15px;
+    }
+
+    .marco-interior-dedicatoria {
+        padding: 45px 19px;
+    }
+
+    .papel-dedicatoria h2 {
+        font-size: 31px;
+    }
+
+    .texto-dedicatoria {
+        font-size: 16px;
+    }
+
+}
